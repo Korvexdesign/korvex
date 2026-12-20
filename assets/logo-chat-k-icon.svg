@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="KORVEX Automatic Systems">
+  <defs>
+    <linearGradient id="kcGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b5bff"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(-129 -194.5) scale(1.32)">
+    <!-- chat bubble -->
+    <path d="M196 216 H384 Q444 216 444 276 V380 Q444 440 384 440 H262 L196 492 Q184 501 186 484 L192 442 Q140 436 140 378 V276 Q140 216 196 216 Z" fill="url(#kcGrad)"/>
+    <!-- soft top highlight -->
+    <path d="M196 216 H384 Q444 216 444 276 V282 Q438 240 384 240 H196 Q150 240 143 282 V276 Q140 216 196 216 Z" fill="#ffffff" fill-opacity=".14"/>
+    <!-- K monogram -->
+    <rect x="214" y="276" width="36" height="112" rx="18" fill="#ffffff"/>
+    <path d="M244 332 L298 280" stroke="#ffffff" stroke-width="36" stroke-linecap="round"/>
+    <path d="M244 332 L300 382" stroke="#ffffff" stroke-width="36" stroke-linecap="round"/>
+    <!-- sparkle -->
+    <path d="M398 182 C404 208 412 216 440 222 C412 228 404 236 398 262 C392 236 384 228 356 222 C384 216 392 208 398 182 Z" fill="#10b981"/>
+    <circle cx="436" cy="184" r="7" fill="#3b5bff"/>
+  </g>
+</svg>
