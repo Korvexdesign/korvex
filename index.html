@@ -28,7 +28,7 @@
     "logo": "assets/logo-chat-k-icon.svg",
     "description": "Умный помощник в WhatsApp для записи клиентов, ответов на вопросы и напоминаний о визите.",
     "areaServed": "Кыргызстан",
-    "priceRange": "15000-60000 KGS",
+    "priceRange": "5000-60000 KGS",
     "sameAs": ["https://wa.me/996555567845"]
   }
   </script>
@@ -378,9 +378,52 @@
     .delay-2 { transition-delay: .14s; }
     .delay-3 { transition-delay: .21s; }
 
+    /* ---------- before / after ---------- */
+    .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .ba-col {
+      border-radius: var(--radius); padding: 28px 28px 26px; box-shadow: var(--shadow-card);
+      border: 1px solid rgba(255, 255, 255, .95); position: relative; overflow: hidden;
+    }
+    .ba-col.without { background: rgba(255, 255, 255, .8); }
+    .ba-col.with { background: linear-gradient(160deg, #141838 0%, #232a63 100%); color: #fff; border-color: transparent; box-shadow: 0 34px 70px -36px rgba(18, 23, 70, .9); }
+    .ba-col.with::before { content: ""; position: absolute; right: -80px; top: -100px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(139, 92, 246, .5), transparent 68%); pointer-events: none; }
+    .ba-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; position: relative; }
+    .ba-head span { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; font-family: var(--font-head); font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; flex: none; }
+    .ba-col.without .ba-head span { background: #ffe9e3; color: #b4422a; }
+    .ba-col.with .ba-head span { background: var(--mint); color: #0b5c41; }
+    .ba-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 13px; position: relative; }
+    .ba-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; line-height: 1.5; }
+    .ba-col.without li { color: var(--muted); }
+    .ba-col.with li { color: rgba(255, 255, 255, .92); }
+    .ba-list i { width: 22px; height: 22px; border-radius: 50%; flex: none; display: grid; place-items: center; margin-top: 1px; }
+    .ba-list i svg { width: 12px; height: 12px; }
+    .ba-col.without .ba-list i { background: #ffe4dc; color: #c2410c; }
+    .ba-col.with .ba-list i { background: rgba(184, 243, 216, .18); color: var(--mint); }
+
+    /* ---------- pilot banner ---------- */
+    .pilot-banner {
+      margin-top: 22px; display: flex; align-items: center; gap: 22px; padding: 24px 28px; border-radius: 26px;
+      background: linear-gradient(120deg, rgba(59, 91, 255, .10) 0%, rgba(139, 92, 246, .12) 48%, rgba(184, 243, 216, .62) 100%);
+      border: 1px solid rgba(59, 91, 255, .22); box-shadow: var(--shadow-card);
+    }
+    .pilot-badge {
+      flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 22px;
+      background: linear-gradient(135deg, var(--blue), var(--violet)); color: #fff;
+      font-family: var(--font-head); font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+      box-shadow: 0 16px 30px -16px rgba(59, 91, 255, .8);
+    }
+    .pilot-text { flex: 1; min-width: 0; }
+    .pilot-text b { display: block; font-family: var(--font-head); font-size: 1.12rem; letter-spacing: -.015em; }
+    .pilot-text p { margin-top: 5px; color: var(--ink-2); font-size: 14px; line-height: 1.55; }
+    .pilot-banner .btn { flex: none; }
+
+    /* ---------- mobile sticky CTA ---------- */
+    .mobile-cta { display: none; }
+
     /* ---------- responsive ---------- */
     @media (max-width: 1020px) {
       .benefits-grid { grid-template-columns: 1fr 1fr; }
+      .ba-grid { grid-template-columns: 1fr; }
       .demo-layout { grid-template-columns: 1fr; gap: 36px; }
       .tariffs-grid { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
       .process-grid { grid-template-columns: repeat(2, 1fr); }
@@ -415,6 +458,18 @@
       .float-booked { right: 8px; top: 40px; width: 190px; }
       .float-remind { left: 4px; bottom: 4px; width: 220px; }
       .process-grid { grid-template-columns: 1fr; }
+      .pilot-banner { flex-direction: column; align-items: flex-start; gap: 16px; padding: 22px; }
+      .pilot-badge { width: 60px; height: 60px; border-radius: 18px; font-size: 10.5px; }
+      .pilot-banner .btn { width: 100%; }
+      body { padding-bottom: 86px; }
+      .mobile-cta {
+        display: flex; align-items: center; gap: 8px; position: fixed; left: 10px; right: 10px; z-index: 95;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 8px;
+        background: rgba(255, 255, 255, .94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(17, 20, 45, .10); border-radius: 22px; box-shadow: 0 18px 44px -18px rgba(18, 23, 70, .45);
+      }
+      .mobile-cta .btn { width: auto; flex: 1; padding: 13px 14px; font-size: 14px; border-radius: 14px; white-space: nowrap; }
+      .mobile-cta .btn-ghost { flex: 0 0 auto; }
     }
 
     @media (max-width: 560px) {
@@ -435,6 +490,8 @@
       .sectors-band { gap: 8px; padding: 14px; }
       .sector { font-size: 12.5px; padding: 7px 12px; }
       .tariff { padding: 26px 22px 24px; }
+      .ba-col { padding: 24px 20px 22px; }
+      .ba-list li { font-size: 14px; }
       .contact-actions { flex-direction: column; align-items: stretch; }
       .qr-card { width: min(236px, 100%); }
       .footer-inner { flex-direction: column; align-items: flex-start; }
@@ -497,6 +554,7 @@
         <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12l1-8.5Z"/></svg> Ответ за 3 секунды</span>
         <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> Работает 24/7</span>
         <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Запуск от 5 дней</span>
+        <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 8h10M7 8l-3 6h6l-3-6ZM17 8l-3 6h6l-3-6Z"/></svg> Пилот 7 дней — 5 000 сом</span>
       </div>
 
       <div class="hero-visual reveal is-visible delay-2" aria-label="Пример записи клиента через WhatsApp">
@@ -593,10 +651,45 @@
       </div>
     </section>
 
+    <!-- BEFORE / AFTER -->
+    <section class="section wrap" id="before-after">
+      <div class="section-head reveal">
+        <p class="kicker">02 — До и после</p>
+        <h2>Что меняется, когда записи берёт на себя помощник</h2>
+        <p>Тот же поток клиентов — но без пропущенных сообщений, забытых записей и звонков в нерабочее время.</p>
+      </div>
+
+      <div class="ba-grid">
+        <article class="ba-col without reveal">
+          <div class="ba-head"><span>Без помощника</span></div>
+          <ul class="ba-list">
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></i><span>Клиент написал вечером — ответит только утром, а то и через день.</span></li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></i><span>Администратор разрывается между звонками, кассой и живыми клиентами.</span></li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></i><span>Часть сообщений остаётся без ответа — и человек уходит к конкуренту.</span></li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></i><span>Записи живут в блокноте, переписках и голове администратора.</span></li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></i><span>О визите никто не напоминает — часть клиентов просто не приходит.</span></li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></i><span>Новые заявки теряются, а вы узнаёте о них постфактум.</span></li>
+          </ul>
+        </article>
+
+        <article class="ba-col with reveal delay-1">
+          <div class="ba-head"><span>С KORVEX</span></div>
+          <ul class="ba-list">
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span>Ответ за 3 секунды в любое время — даже в 23:00 и в выходной.</span></li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span>Помощник сам консультирует и записывает на удобное время.</span></li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span>Каждое сообщение получает ответ и доводится до записи.</span></li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span>Все записи в одном месте, а уведомление о новой приходит вам в мессенджер.</span></li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span>Автонапоминание за день до визита — меньше неявок и свободных окон.</span></li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span>Вы видите понятную картину по заявкам и занимаетесь развитием бизнеса.</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
     <!-- HOW IT WORKS -->
     <section class="section wrap" id="how">
       <div class="section-head reveal">
-        <p class="kicker">02 — Как это выглядит</p>
+        <p class="kicker">03 — Как это выглядит</p>
         <h2>Один диалог — и клиент записан</h2>
         <p>Клиенту не нужно звонить, скачивать приложения или ждать ответа. Всё происходит в привычном WhatsApp — быстро и по-человечески.</p>
       </div>
@@ -650,7 +743,7 @@
     <!-- TARIFFS -->
     <section class="section wrap" id="tariffs">
       <div class="section-head reveal">
-        <p class="kicker">03 — Тарифы</p>
+        <p class="kicker">04 — Тарифы</p>
         <h2>Выберите, сколько рутины переложить на помощника</h2>
         <p>Стоимость фиксируется до начала работ. Можно начать с простого — и расширять по мере роста.</p>
       </div>
@@ -701,13 +794,23 @@
           <a class="btn btn-ghost" href="https://wa.me/996555567845?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC%D1%83%D0%BC%C2%BB" target="_blank" rel="noopener">Выбрать «Максимум»</a>
         </article>
       </div>
+
+      <div class="pilot-banner reveal">
+        <div class="pilot-badge" aria-hidden="true">Пилот<br>7 дней</div>
+        <div class="pilot-text">
+          <b>Не готовы сразу? Попробуйте пилот — 7 дней за 5 000 сом</b>
+          <p>Один сценарий на вашем WhatsApp: помощник отвечает на реальных обращениях. Стоимость пилота <strong>полностью зачитываем в тариф</strong>, если решите продолжить. А первым трём клиентам — <strong>скидка 30% на запуск</strong> в обмен на видео-отзыв и кейс.</p>
+        </div>
+        <a class="btn btn-primary" href="https://wa.me/996555567845?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D0%B1%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BF%D0%B8%D0%BB%D0%BE%D1%82%20%D0%B7%D0%B0%205%20000%20%D1%81%D0%BE%D0%BC" target="_blank" rel="noopener">Обсудить пилот</a>
+      </div>
+
       <p class="tariff-note reveal">Ежемесячная поддержка после включённого периода: «Старт» — 3 000 сом/мес, «Бизнес» — 5 000 сом/мес, «Максимум» — 10 000 сом/мес (хостинг, мониторинг 24/7, правки и обновления). Нужно что-то нестандартное? Напишите в WhatsApp — соберём индивидуальный пакет под ваш бизнес.</p>
     </section>
 
     <!-- PROCESS -->
     <section class="section wrap" id="process">
       <div class="section-head reveal">
-        <p class="kicker">04 — Процесс</p>
+        <p class="kicker">05 — Процесс</p>
         <h2>От заявки до первых записей — 4 шага</h2>
         <p>Вам не нужно разбираться в технологиях — мы всё настроим и покажем, как это работает.</p>
       </div>
@@ -743,7 +846,7 @@
     <!-- FAQ -->
     <section class="section wrap" id="faq">
       <div class="section-head reveal">
-        <p class="kicker">05 — Вопросы</p>
+        <p class="kicker">06 — Вопросы</p>
         <h2>Частые вопросы</h2>
         <p>Коротко о том, как проходит работа, сколько занимает запуск и что нужно от вас.</p>
       </div>
@@ -752,6 +855,14 @@
         <details class="reveal" open>
           <summary>Сколько времени занимает запуск?</summary>
           <p>Первый помощник на тарифе «Старт» — 5–7 дней. «Бизнес» с записью и напоминаниями — 10–14 дней. «Максимум» — от 3 недель в зависимости от объёма интеграций.</p>
+        </details>
+        <details class="reveal">
+          <summary>Что такое пилот за 5 000 сом?</summary>
+          <p>Это способ попробовать помощника на своём бизнесе с минимальным риском: 7 дней работы одного сценария на вашем WhatsApp с вашими услугами, ценами и графиком. Если решите продолжить — 5 000 сом полностью зачитываем в стоимость выбранного тарифа.</p>
+        </details>
+        <details class="reveal">
+          <summary>Как проходит оплата и есть ли гарантия?</summary>
+          <p>Оплата в два этапа: 50% предоплата перед стартом и 50% после сдачи работы. Поддержка оплачивается помесячно. Если после первого этапа прототип вам не понравится — вернём предоплату.</p>
         </details>
         <details class="reveal">
           <summary>Что нужно от меня для начала работы?</summary>
@@ -784,7 +895,7 @@
     <section class="section wrap" id="contact">
       <div class="contact-panel reveal">
         <div>
-          <p class="kicker">06 — Контакты</p>
+          <p class="kicker">07 — Контакты</p>
           <h2>Хотите, чтобы клиенты записывались <span>сами?</span></h2>
           <p class="lead">Напишите нам в WhatsApp — ответим на вопросы, подберём подходящий вариант и запустим помощника для вашего бизнеса.</p>
           <div class="contact-actions">
@@ -821,6 +932,14 @@
       </div>
     </div>
   </footer>
+
+  <div class="mobile-cta" aria-label="Быстрая связь">
+    <a class="btn btn-ghost" href="#tariffs">Тарифы</a>
+    <a class="btn btn-wa" href="https://wa.me/996555567845?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20%D1%81%D0%BC%D0%BE%D0%B3%D1%83%D1%82%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8B%D0%B2%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D1%81%D0%B0%D0%BC%D0%B8" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.17 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+      Написать в WhatsApp
+    </a>
+  </div>
 
   <script>
     (function () {
