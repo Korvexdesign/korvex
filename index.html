@@ -34,6 +34,62 @@
     "sameAs": ["https://wa.me/996555567845"]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Сколько времени занимает запуск?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Первый помощник на тарифе «Старт» — 5–7 дней. «Бизнес» с записью и напоминаниями — 10–14 дней. «Максимум» — от 3 недель в зависимости от объёма интеграций."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "У меня другая сфера бизнеса — это мне подойдёт?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Да. Мы настраиваем AI-администратора для любой сферы, где клиенты пишут в WhatsApp: салоны красоты и барбершопы, автосервисы, стоматологии и клиники, фитнес-студии, учебные центры, магазины и доставка, услуги и ремонт. Сценарий собираем под ваш бизнес: запись, заказ, консультация или приём заявок."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Что такое пилот за 5 000 сом?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Это способ попробовать помощника на своём бизнесе с минимальным риском: 7 дней работы одного сценария на вашем WhatsApp с вашими услугами, ценами и графиком. Если решите продолжить — 5 000 сом полностью зачитываем в стоимость выбранного тарифа."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Как проходит оплата и есть ли гарантия?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Оплата в два этапа: 50% предоплата перед стартом и 50% после сдачи работы. Поддержка оплачивается помесячно. Перевод принимаем на MBANK или BAKAI по номеру 0700567845. Если после первого этапа прототип вам не понравится — вернём предоплату."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Что нужно от меня для начала работы?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Немного информации о вашем бизнесе: услуги, цены, график работы и пожелания к общению с клиентами. Если есть сайт или прайс — возьмём информацию оттуда. Остальное сделаем за вас."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Как я узнаю о новых записях и заказах?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Все записи и заказы сохраняются в системе, а уведомления о новых заявках приходят вам в удобный мессенджер. Вы всегда видите, кто, что и когда заказал."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #f6f7fc;
@@ -526,6 +582,28 @@
       *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
       .reveal { opacity: 1; transform: none; }
     }
+
+    /* --- calculator & niche cards --- */
+    .calc-card{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-card)}
+    .calc-field{margin-bottom:18px}
+    .calc-field:last-child{margin-bottom:0}
+    .calc-field label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15px;color:var(--ink-2);margin-bottom:8px}
+    .calc-field output{font-family:var(--font-head);font-weight:800;color:var(--blue-deep);white-space:nowrap}
+    .calc-field input[type=range]{width:100%;accent-color:var(--blue);height:28px;cursor:pointer}
+    .calc-result{background:linear-gradient(150deg,#141838 0%,#232a63 60%,#352c80 100%);color:#fff;border-radius:24px;padding:26px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+    .calc-result small{color:#b8c4ff;font-size:14px}
+    .calc-result .calc-big{font-family:var(--font-head);font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-1px}
+    .calc-result .calc-big span{color:var(--mint)}
+    .calc-result p{color:rgba(255,255,255,.8);font-size:14.5px;line-height:1.45;margin:0}
+    .calc-result .btn{align-self:flex-start;margin-top:8px}
+    .niche-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .niche-card{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow-card);transition:transform .2s ease,box-shadow .2s ease}
+    .niche-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-soft)}
+    .niche-card .niche-ico{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#3b5bff,#8b5cf6);display:grid;place-items:center;font-size:24px}
+    .niche-card b{font-family:var(--font-head);font-size:21px;letter-spacing:-.4px}
+    .niche-card span{color:var(--muted);font-size:14.5px;line-height:1.45}
+    .niche-card em{font-style:normal;font-weight:700;color:var(--blue-deep);font-size:14.5px;margin-top:auto}
+    @media(max-width:900px){.calc-card{grid-template-columns:1fr}.niche-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -542,6 +620,7 @@
         <nav class="nav" id="nav" aria-label="Основная навигация">
           <a href="#benefits">Почему удобно</a>
           <a href="#how">Как работает</a>
+          <a href="#calculator">Калькулятор</a>
           <a href="#tariffs">Тарифы</a>
           <a href="#faq">Вопросы</a>
           <a href="#contact">Контакты</a>
@@ -711,6 +790,29 @@
     </section>
 
     <!-- HOW IT WORKS -->
+    <!-- CALCULATOR -->
+    <section class="section wrap" id="calculator">
+      <div class="section-head reveal">
+        <p class="kicker">Потери на неответах</p>
+        <h2>Сколько вы теряете на неотвеченных сообщениях?</h2>
+        <p>Подвиньте ползунки — калькулятор посчитает, сколько заявок и денег уходит к конкурентам, пока сообщения ждут ответа.</p>
+      </div>
+      <div class="calc-card reveal">
+        <div>
+          <div class="calc-field"><label for="calcMsgs">Обращений в WhatsApp в день <output id="calcMsgsOut">10</output></label><input id="calcMsgs" type="range" min="1" max="60" value="10" step="1"></div>
+          <div class="calc-field"><label for="calcLost">Из них без быстрого ответа / вне рабочего времени <output id="calcLostOut">25%</output></label><input id="calcLost" type="range" min="5" max="60" value="25" step="5"></div>
+          <div class="calc-field"><label for="calcCheck">Средний чек, сом <output id="calcCheckOut">2 000</output></label><input id="calcCheck" type="range" min="500" max="20000" value="2000" step="500"></div>
+          <div class="calc-field"><label for="calcConv">Сколько из них стали бы клиентами <output id="calcConvOut">60%</output></label><input id="calcConv" type="range" min="10" max="100" value="60" step="5"></div>
+        </div>
+        <div class="calc-result">
+          <small>Примерно столько вы теряете за месяц</small>
+          <div class="calc-big"><span id="calcMoney">90 000</span> сом</div>
+          <p id="calcText">Это около 75 упущенных обращений в месяц. AI-администратор отвечает за 3 секунды 24/7 и доводит клиента до записи или заказа.</p>
+          <a class="btn btn-wa" href="https://wa.me/996555567845?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%20AI-%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%BE%D1%80%20%D0%BC%D0%BE%D0%B6%D0%B5%D1%82%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D1%82%D1%8C%20%D0%B2%20%D0%BC%D0%BE%D1%91%D0%BC%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B5" target="_blank" rel="noopener">Хочу перестать терять клиентов</a>
+        </div>
+      </div>
+    </section>
+
     <section class="section wrap" id="how">
       <div class="section-head reveal">
         <p class="kicker">03 — Как это выглядит</p>
@@ -777,6 +879,20 @@
     </section>
 
     <!-- TARIFFS -->
+    <!-- NICHE PAGES -->
+    <section class="section wrap" id="niches">
+      <div class="section-head reveal">
+        <p class="kicker">Для вашей сферы</p>
+        <h2>AI-администратор для вашего бизнеса</h2>
+        <p>Рассказали подробнее, как помощник работает в популярных нишах Бишкека.</p>
+      </div>
+      <div class="niche-grid reveal">
+        <a class="niche-card" href="salony.html"><span class="niche-ico" aria-hidden="true">💅</span><b>Салоны красоты</b><span>Запись на маникюр, стрижку, окрашивание и другие услуги 24/7, напоминания о визите, ответы о ценах и мастерах.</span><em>Открыть страницу →</em></a>
+        <a class="niche-card" href="barbershopy.html"><span class="niche-ico" aria-hidden="true">💈</span><b>Барбершопы</b><span>Запись на стрижку и бороду в пару сообщений, ответы о ценах и мастерах, меньше неявок и пустых кресел.</span><em>Открыть страницу →</em></a>
+        <a class="niche-card" href="avtoservisy.html"><span class="niche-ico" aria-hidden="true">🚗</span><b>Автосервисы</b><span>Ответы по прайсу, уточнение марки и модели, запись на ремонт 24/7 и напоминания о визите.</span><em>Открыть страницу →</em></a>
+      </div>
+    </section>
+
     <section class="section wrap" id="tariffs">
       <div class="section-head reveal">
         <p class="kicker">04 — Тарифы</p>
@@ -965,6 +1081,11 @@
         <a href="#tariffs">Тарифы</a>
         <a href="#faq">Вопросы</a>
         <a href="#contact">Контакты</a>
+      </nav>
+      <nav class="footer-meta" aria-label="Страницы по сферам">
+        <a href="salony.html">Салоны красоты</a>
+        <a href="barbershopy.html">Барбершопы</a>
+        <a href="avtoservisy.html">Автосервисы</a>
       </nav>
       <div class="footer-meta">
         <span>© 2026 KORVEX Automatic Systems</span>
@@ -1201,6 +1322,35 @@
       sectors.forEach(function (s) {
         s.addEventListener('click', function () { activateNiche(s.getAttribute('data-niche'), true); });
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var d = new Date(Date.now() + 6 * 3600 * 1000).toISOString().slice(0, 10).replace(/-/g, '');
+        fetch('https://abacus.jasoncameron.dev/hit/korvex-site/d' + d, { mode: 'cors', cache: 'no-store' }).catch(function () {});
+        var sent = false;
+        document.addEventListener('click', function (ev) {
+          var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me"], a[href*="whatsapp"]') : null;
+          if (a && !sent) {
+            sent = true;
+            setTimeout(function () { sent = false; }, 4000);
+            fetch('https://abacus.jasoncameron.dev/hit/korvex-site/w' + d, { mode: 'cors', cache: 'no-store' }).catch(function () {});
+          }
+        }, true);
+      } catch (e) {}
+      var sliders = [['calcMsgs', 'calcMsgsOut', function (v) { return v; }], ['calcLost', 'calcLostOut', function (v) { return v + '%'; }], ['calcCheck', 'calcCheckOut', function (v) { return Number(v).toLocaleString('ru-RU'); }], ['calcConv', 'calcConvOut', function (v) { return v + '%'; }]];
+      function upd() {
+        var g = function (id) { var e = document.getElementById(id); return e ? Number(e.value) : 0; };
+        var msgs = g('calcMsgs'), lost = g('calcLost'), check = g('calcCheck'), conv = g('calcConv');
+        sliders.forEach(function (x) { var e = document.getElementById(x[0]), o = document.getElementById(x[1]); if (e && o) o.textContent = x[2](e.value); });
+        var lostMsgs = Math.round(msgs * 30 * lost / 100), money = Math.round(lostMsgs * conv / 100 * check);
+        var m = document.getElementById('calcMoney'), t = document.getElementById('calcText');
+        if (m) m.textContent = Number(money).toLocaleString('ru-RU');
+        if (t) t.textContent = 'Это около ' + lostMsgs + ' упущенных обращений в месяц. AI-администратор отвечает за 3 секунды 24/7 и доводит клиента до записи или заказа.';
+      }
+      sliders.forEach(function (x) { var e = document.getElementById(x[0]); if (e) e.addEventListener('input', upd); });
+      upd();
     })();
   </script>
 </body>
