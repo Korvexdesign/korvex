@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KORVEX Automatic Systems — клиенты записываются сами</title>
-  <meta name="description" content="Умный помощник в WhatsApp отвечает клиентам за секунды, записывает в удобное время и напоминает о визите. Записи к врачу, мастеру или на услугу — без звонков и ожидания.">
+  <title>KORVEX Automatic Systems — AI-администратор в WhatsApp для бизнеса</title>
+  <meta name="description" content="AI-администратор в WhatsApp для салонов, автосервисов, барбершопов, клиник, магазинов и других сфер бизнеса: отвечает 24/7, принимает заявки, записи и заказы, напоминает о визите. Запуск за 5–7 дней.">
+  <meta name="keywords" content="AI-администратор, чат-бот WhatsApp, бот для бизнеса, онлайн-запись, автоматизация бизнеса, Бишкек, Кыргызстан, салон красоты, барбершоп, автосервис, стоматология, доставка">
   <meta name="theme-color" content="#f6f7fc">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://andrei564-collab.github.io/korvex-automatic-systems/">
@@ -12,8 +13,8 @@
   <meta property="og:image" content="https://andrei564-collab.github.io/korvex-automatic-systems/assets/og-image.png">
   <meta name="twitter:image" content="https://andrei564-collab.github.io/korvex-automatic-systems/assets/og-image.png">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="KORVEX Automatic Systems — клиенты записываются сами">
-  <meta property="og:description" content="Умный помощник в WhatsApp: отвечает 24/7, записывает клиентов и напоминает о визите.">
+  <meta property="og:title" content="KORVEX Automatic Systems — AI-администратор в WhatsApp для бизнеса">
+  <meta property="og:description" content="AI-администратор в WhatsApp: отвечает 24/7, принимает заявки, записи и заказы, напоминает о визите. Для салонов, автосервисов, барбершопов, клиник и других сфер.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/logo-chat-k-icon.svg">
   <link rel="apple-touch-icon" href="assets/logo-chat-k-icon.svg">
@@ -26,7 +27,8 @@
     "@type": "ProfessionalService",
     "name": "KORVEX Automatic Systems",
     "logo": "assets/logo-chat-k-icon.svg",
-    "description": "Умный помощник в WhatsApp для записи клиентов, ответов на вопросы и напоминаний о визите.",
+    "description": "AI-администратор в WhatsApp для бизнеса: отвечает клиентам 24/7, принимает заявки, записи и заказы, напоминает о визите и помогает вернуть клиентов.",
+    "serviceType": ["AI-администратор в WhatsApp", "Чат-бот для бизнеса", "Онлайн-запись клиентов", "Автоматизация бизнеса"],
     "areaServed": "Кыргызстан",
     "priceRange": "5000-60000 KGS",
     "sameAs": ["https://wa.me/996555567845"]
@@ -222,10 +224,28 @@
       background: rgba(255, 255, 255, .62); border: 1px solid var(--line); border-radius: 24px;
       box-shadow: 0 18px 40px -34px rgba(35, 45, 120, .35);
     }
-    .sector { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+    .sector { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 13.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; transition: border-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease; }
+    .sector:hover { border-color: rgba(59, 91, 255, .45); color: var(--blue-deep); transform: translateY(-1px); box-shadow: 0 10px 20px -16px rgba(35, 45, 120, .55); }
     .sector i { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); flex: none; }
     .sector:nth-child(3n+2) i { background: var(--violet); }
     .sector:nth-child(3n) i { background: #10b981; }
+
+    /* niche switcher (Как это выглядит) */
+    .niche-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 30px; max-width: 940px; }
+    .niche-tab {
+      appearance: none; cursor: pointer; padding: 9px 16px; border-radius: 999px; background: #fff;
+      border: 1px solid var(--line-strong); font-family: var(--font-head); font-size: 13.5px; font-weight: 700;
+      color: var(--ink-2); line-height: 1.2; transition: background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    .niche-tab:hover { border-color: rgba(59, 91, 255, .5); color: var(--blue-deep); transform: translateY(-1px); }
+    .niche-tab.is-active { background: linear-gradient(135deg, var(--blue), var(--violet)); color: #fff; border-color: transparent; box-shadow: 0 14px 26px -16px rgba(59, 91, 255, .85); }
+    @keyframes bubbleIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+    .wa-body .bubble { animation: bubbleIn .42s cubic-bezier(.2, .8, .2, 1) both; }
+    .wa-body .bubble:nth-child(2) { animation-delay: .05s; }
+    .wa-body .bubble:nth-child(3) { animation-delay: .1s; }
+    .wa-body .bubble:nth-child(4) { animation-delay: .15s; }
+    .wa-body .bubble:nth-child(5) { animation-delay: .2s; }
+    .wa-body .bubble:nth-child(6) { animation-delay: .25s; }
 
     /* ---------- sections ---------- */
     .section { padding: 92px 0 0; }
@@ -453,6 +473,9 @@
       .nav .nav-cta { display: block; margin-top: 6px; text-align: center; background: linear-gradient(135deg, var(--blue), var(--violet)); color: #fff; font-weight: 700; }
       .section { padding-top: 68px; }
       .section-head { margin-bottom: 30px; }
+      .niche-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: none; margin: 0 -14px 24px; padding: 2px 14px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .niche-tabs::-webkit-scrollbar { display: none; }
+      .niche-tab { flex: none; }
       .hero { padding-top: 46px; }
       .hero-visual { margin-top: 40px; padding-bottom: 10px; }
       .float-booked { right: 8px; top: 40px; width: 190px; }
@@ -522,10 +545,10 @@
           <a href="#tariffs">Тарифы</a>
           <a href="#faq">Вопросы</a>
           <a href="#contact">Контакты</a>
-          <a class="nav-cta" href="https://wa.me/996555567845?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20%D1%81%D0%BC%D0%BE%D0%B3%D1%83%D1%82%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8B%D0%B2%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D1%81%D0%B0%D0%BC%D0%B8" target="_blank" rel="noopener">Написать в WhatsApp ↗</a>
+          <a class="nav-cta" href="https://wa.me/996555567845?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%20AI-%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%BE%D1%80%20%D0%BC%D0%BE%D0%B6%D0%B5%D1%82%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D1%82%D1%8C%20%D0%B2%20%D0%BC%D0%BE%D1%91%D0%BC%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B5" target="_blank" rel="noopener">Написать в WhatsApp ↗</a>
         </nav>
 
-        <a class="btn btn-primary header-cta" href="https://wa.me/996555567845?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20%D1%81%D0%BC%D0%BE%D0%B3%D1%83%D1%82%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8B%D0%B2%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D1%81%D0%B0%D0%BC%D0%B8" target="_blank" rel="noopener">
+        <a class="btn btn-primary header-cta" href="https://wa.me/996555567845?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%20AI-%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%BE%D1%80%20%D0%BC%D0%BE%D0%B6%D0%B5%D1%82%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D1%82%D1%8C%20%D0%B2%20%D0%BC%D0%BE%D1%91%D0%BC%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B5" target="_blank" rel="noopener">
           Написать в WhatsApp
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
@@ -540,11 +563,11 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero wrap" id="top">
-      <div class="hero-badge reveal is-visible"><i aria-hidden="true"></i> Помощник для записи · работает 24/7</div>
-      <h1 class="reveal is-visible delay-1">Клиенты записываются сами. <span class="grad">Вы — растёте.</span></h1>
-      <p class="hero-lead reveal is-visible delay-2">Умный помощник в WhatsApp отвечает клиентам за секунды, записывает в удобное время и напоминает о визите. Без звонков, ожидания и потерянных заявок.</p>
+      <div class="hero-badge reveal is-visible"><i aria-hidden="true"></i> AI-администратор для бизнеса · работает 24/7</div>
+      <h1 class="reveal is-visible delay-1">Клиенты записываются и заказывают сами. <span class="grad" style="white-space: nowrap">Вы — растёте.</span></h1>
+      <p class="hero-lead reveal is-visible delay-2">AI-администратор в WhatsApp для салонов красоты, автосервисов, барбершопов, клиник, магазинов и других сфер. Отвечает клиентам за секунды, принимает заявки, записи и заказы, напоминает о визите — без звонков, ожидания и потерянных клиентов.</p>
       <div class="hero-actions reveal is-visible delay-3">
-        <a class="btn btn-wa" href="https://wa.me/996555567845?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20%D1%81%D0%BC%D0%BE%D0%B3%D1%83%D1%82%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8B%D0%B2%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D1%81%D0%B0%D0%BC%D0%B8" target="_blank" rel="noopener">
+        <a class="btn btn-wa" href="https://wa.me/996555567845?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%20AI-%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%BE%D1%80%20%D0%BC%D0%BE%D0%B6%D0%B5%D1%82%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D1%82%D1%8C%20%D0%B2%20%D0%BC%D0%BE%D1%91%D0%BC%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B5" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.17 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
           Написать в WhatsApp
         </a>
@@ -557,18 +580,18 @@
         <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 8h10M7 8l-3 6h6l-3-6ZM17 8l-3 6h6l-3-6Z"/></svg> Пилот 7 дней — 5 000 сом</span>
       </div>
 
-      <div class="hero-visual reveal is-visible delay-2" aria-label="Пример записи клиента через WhatsApp">
+      <div class="hero-visual reveal is-visible delay-2" aria-label="Пример диалога клиента с AI-администратором в WhatsApp">
         <div class="phone">
           <div class="phone-screen">
             <div class="wa-head">
-              <span class="wa-avatar" aria-hidden="true">У</span>
-              <div><b>Улыбка Плюс</b><small>Стоматология · онлайн 24/7</small></div>
+              <span class="wa-avatar" aria-hidden="true">В</span>
+              <div><b>Ваш бизнес</b><small>AI-администратор · онлайн 24/7</small></div>
             </div>
             <div class="wa-body">
-              <div class="bubble in">Здравствуйте! Хочу записаться к стоматологу 😊<time>10:24</time></div>
+              <div class="bubble in">Здравствуйте! Хочу записаться на услугу 😊<time>10:24</time></div>
               <div class="bubble out">Здравствуйте! Конечно. В понедельник есть свободное время в 12:00 и 14:00. Какое удобнее?<time>10:24</time></div>
               <div class="bubble in">Давайте в понедельник в 14:00<time>10:25</time></div>
-              <div class="bubble out">Готово! Вы записаны к стоматологу на понедельник, 14:00. Адрес: ул. Центральная, 10. Напомним за день до приёма.<time>10:25</time></div>
+              <div class="bubble out">Готово! Вы записаны на понедельник, 14:00. Адрес и детали пришлём в чат. Напомним за день до визита.<time>10:25</time></div>
               <div class="bubble in">Спасибо! Очень удобно 👍<time>10:26</time></div>
               <div class="bubble out">Всегда пожалуйста! Если планы изменятся — просто напишите сюда.<time>10:26</time></div>
             </div>
@@ -579,12 +602,12 @@
         <div class="float-card float-booked" aria-hidden="true">
           <div class="float-label"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i> Запись подтверждена</div>
           <b>Понедельник · 14:00</b>
-          <p>Стоматолог · Улыбка Плюс</p>
+          <p>Услуга · Ваш бизнес</p>
         </div>
 
         <div class="float-card float-remind" aria-hidden="true">
           <div class="float-label"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></i> Напоминание о визите</div>
-          <b>Завтра в 14:00 — приём у стоматолога</b>
+          <b>Завтра в 14:00 — ваша запись</b>
           <p>Если планы изменились, просто ответьте на сообщение.</p>
         </div>
       </div>
@@ -593,14 +616,15 @@
     <!-- SECTORS -->
     <section class="sectors wrap" aria-label="Сферы бизнеса">
       <div class="sectors-band reveal">
-        <span class="sector"><i aria-hidden="true"></i> Стоматологии</span>
-        <span class="sector"><i aria-hidden="true"></i> Салоны красоты</span>
-        <span class="sector"><i aria-hidden="true"></i> Автосервисы</span>
-        <span class="sector"><i aria-hidden="true"></i> Клиники</span>
-        <span class="sector"><i aria-hidden="true"></i> Барбершопы</span>
-        <span class="sector"><i aria-hidden="true"></i> Фитнес и студии</span>
-        <span class="sector"><i aria-hidden="true"></i> Курсы и школы</span>
-        <span class="sector"><i aria-hidden="true"></i> Магазины и доставка</span>
+        <button class="sector" type="button" data-niche="beauty"><i aria-hidden="true"></i> Салоны красоты</button>
+        <button class="sector" type="button" data-niche="barber"><i aria-hidden="true"></i> Барбершопы</button>
+        <button class="sector" type="button" data-niche="auto"><i aria-hidden="true"></i> Автосервисы</button>
+        <button class="sector" type="button" data-niche="dental"><i aria-hidden="true"></i> Стоматологии</button>
+        <button class="sector" type="button" data-niche="fitness"><i aria-hidden="true"></i> Фитнес и студии</button>
+        <button class="sector" type="button" data-niche="courses"><i aria-hidden="true"></i> Курсы и школы</button>
+        <button class="sector" type="button" data-niche="shop"><i aria-hidden="true"></i> Магазины и доставка</button>
+        <button class="sector" type="button" data-niche="services"><i aria-hidden="true"></i> Услуги и ремонт</button>
+        <button class="sector" type="button" data-niche="neutral"><i aria-hidden="true"></i> Ваш бизнес</button>
       </div>
     </section>
 
@@ -609,7 +633,7 @@
       <div class="section-head reveal">
         <p class="kicker">01 — Почему это удобно</p>
         <h2>Клиентам — просто. Вам — выгодно.</h2>
-        <p>Ваши клиенты получают ответ мгновенно и записываются в пару сообщений. Вы — больше записей, меньше рутины и свободное время для бизнеса.</p>
+        <p>Клиент получает ответ мгновенно и оставляет заявку в пару сообщений. Вы — больше записей и заказов, меньше рутины и свободное время для бизнеса.</p>
       </div>
 
       <div class="benefits-grid">
@@ -621,26 +645,26 @@
 
         <article class="benefit reveal delay-1">
           <div class="benefit-icon tone-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3M8 17h6"/></svg></div>
-          <h3>Запись в пару сообщений</h3>
-          <p>Клиент сам выбирает услугу, день и время прямо в WhatsApp. Без звонков, перезвонов и ожидания администратора.</p>
+          <h3>Запись и заказ в пару сообщений</h3>
+          <p>Клиент сам выбирает услугу, день и время прямо в WhatsApp — или оформляет заказ. Без звонков, перезвонов и ожидания администратора.</p>
         </article>
 
         <article class="benefit reveal delay-2">
           <div class="benefit-icon tone-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></div>
           <h3>Напоминания о визите</h3>
-          <p>За день и за пару часов до приёма клиент получает напоминание. Меньше неявок — больше свободных окон и выручки.</p>
+          <p>За день и за пару часов до визита клиент получает напоминание. Меньше неявок — больше свободных окон и выручки.</p>
         </article>
 
         <article class="benefit reveal">
           <div class="benefit-icon tone-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M4 13h4l2 3h4l2-3h4"/></svg></div>
           <h3>Ни одной потерянной заявки</h3>
-          <p>Каждое сообщение получает ответ, а все записи аккуратно сохраняются. Вы видите, кто, когда и на какую услугу записан.</p>
+          <p>Каждое сообщение получает ответ, а все записи и заказы аккуратно сохраняются. Вы видите, кто, что и когда заказал.</p>
         </article>
 
         <article class="benefit reveal delay-1">
           <div class="benefit-icon tone-peach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></div>
           <h3>Клиенты возвращаются</h3>
-          <p>Помощник напоминает о себе, поздравляет с праздниками и приглашает на следующий визит — без вашего участия.</p>
+          <p>Помощник напоминает о себе, поздравляет с праздниками и приглашает на следующий визит или заказ — без вашего участия.</p>
         </article>
 
         <article class="benefit reveal delay-2">
@@ -655,7 +679,7 @@
     <section class="section wrap" id="before-after">
       <div class="section-head reveal">
         <p class="kicker">02 — До и после</p>
-        <h2>Что меняется, когда записи берёт на себя помощник</h2>
+        <h2>Что меняется, когда заявки берёт на себя помощник</h2>
         <p>Тот же поток клиентов — но без пропущенных сообщений, забытых записей и звонков в нерабочее время.</p>
       </div>
 
@@ -666,7 +690,7 @@
             <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></i><span>Клиент написал вечером — ответит только утром, а то и через день.</span></li>
             <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></i><span>Администратор разрывается между звонками, кассой и живыми клиентами.</span></li>
             <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></i><span>Часть сообщений остаётся без ответа — и человек уходит к конкуренту.</span></li>
-            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></i><span>Записи живут в блокноте, переписках и голове администратора.</span></li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></i><span>Записи и заказы живут в блокноте, переписках и голове администратора.</span></li>
             <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></i><span>О визите никто не напоминает — часть клиентов просто не приходит.</span></li>
             <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></i><span>Новые заявки теряются, а вы узнаёте о них постфактум.</span></li>
           </ul>
@@ -676,9 +700,9 @@
           <div class="ba-head"><span>С KORVEX</span></div>
           <ul class="ba-list">
             <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span>Ответ за 3 секунды в любое время — даже в 23:00 и в выходной.</span></li>
-            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span>Помощник сам консультирует и записывает на удобное время.</span></li>
-            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span>Каждое сообщение получает ответ и доводится до записи.</span></li>
-            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span>Все записи в одном месте, а уведомление о новой приходит вам в мессенджер.</span></li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span>Помощник сам консультирует, записывает на удобное время или принимает заказ.</span></li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span>Каждое сообщение получает ответ и доводится до записи или заказа.</span></li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span>Все записи и заказы в одном месте, а уведомление о новой приходит вам в мессенджер.</span></li>
             <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span>Автонапоминание за день до визита — меньше неявок и свободных окон.</span></li>
             <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span>Вы видите понятную картину по заявкам и занимаетесь развитием бизнеса.</span></li>
           </ul>
@@ -691,22 +715,34 @@
       <div class="section-head reveal">
         <p class="kicker">03 — Как это выглядит</p>
         <h2>Один диалог — и клиент записан</h2>
-        <p>Клиенту не нужно звонить, скачивать приложения или ждать ответа. Всё происходит в привычном WhatsApp — быстро и по-человечески.</p>
+        <p>Выберите свою сферу — и посмотрите, как AI-администратор отвечает клиенту, записывает его или принимает заказ. Всё происходит в привычном WhatsApp — быстро и по-человечески.</p>
+      </div>
+
+      <div class="niche-tabs reveal" role="tablist" aria-label="Выберите сферу бизнеса">
+        <button class="niche-tab is-active" type="button" role="tab" aria-selected="true" data-niche="neutral">Ваш бизнес</button>
+        <button class="niche-tab" type="button" role="tab" aria-selected="false" data-niche="beauty">Салоны красоты</button>
+        <button class="niche-tab" type="button" role="tab" aria-selected="false" data-niche="barber">Барбершопы</button>
+        <button class="niche-tab" type="button" role="tab" aria-selected="false" data-niche="auto">Автосервисы</button>
+        <button class="niche-tab" type="button" role="tab" aria-selected="false" data-niche="dental">Стоматологии</button>
+        <button class="niche-tab" type="button" role="tab" aria-selected="false" data-niche="fitness">Фитнес и студии</button>
+        <button class="niche-tab" type="button" role="tab" aria-selected="false" data-niche="courses">Курсы и школы</button>
+        <button class="niche-tab" type="button" role="tab" aria-selected="false" data-niche="shop">Магазины и доставка</button>
+        <button class="niche-tab" type="button" role="tab" aria-selected="false" data-niche="services">Услуги и ремонт</button>
       </div>
 
       <div class="demo-layout">
-        <div class="demo-phone-wrap reveal" aria-label="Диалог клиента с помощником">
+        <div class="demo-phone-wrap reveal" aria-label="Диалог клиента с AI-администратором">
           <div class="phone">
             <div class="phone-screen">
               <div class="wa-head">
-                <span class="wa-avatar" aria-hidden="true">У</span>
-                <div><b>Улыбка Плюс</b><small>Стоматология · онлайн 24/7</small></div>
+                <span class="wa-avatar" id="demo-avatar" aria-hidden="true">В</span>
+                <div><b id="demo-name">Ваш бизнес</b><small id="demo-sub">AI-администратор · онлайн 24/7</small></div>
               </div>
-              <div class="wa-body">
-                <div class="bubble in">Здравствуйте! Хочу записаться к стоматологу на этой неделе.<time>14:02</time></div>
+              <div class="wa-body" id="demo-body" aria-live="polite">
+                <div class="bubble in">Здравствуйте! Хочу записаться на услугу 😊<time>14:02</time></div>
                 <div class="bubble out">Здравствуйте! Конечно 😊 В понедельник есть свободное время в 12:00 и 14:00. Какое вам удобнее?<time>14:02</time></div>
                 <div class="bubble in">На понедельник в 14:00<time>14:03</time></div>
-                <div class="bubble out">Отлично! Вы записаны к стоматологу на понедельник, 14:00. Врач — Анна Сергеевна, кабинет №2. Напомним за день до приёма.<time>14:03</time></div>
+                <div class="bubble out">Отлично! Вы записаны на понедельник, 14:00. Напомним за день до визита.<time>14:03</time></div>
                 <div class="bubble in">А если планы изменятся?<time>14:04</time></div>
                 <div class="bubble out">Просто напишите сюда «перенести» — и я подберу другое время. До встречи в понедельник!<time>14:04</time></div>
               </div>
@@ -718,21 +754,21 @@
         <div class="demo-side">
           <div class="notify-card reveal delay-1">
             <div class="notify-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div>
-            <div><b>Запись подтверждена</b><p>Понедельник, 14:00 · Стоматолог · Кабинет №2</p></div>
+            <div><b id="notify1-title">Запись подтверждена</b><p id="notify1-text">Понедельник, 14:00 · Услуга · Ваш бизнес</p></div>
             <span class="notify-time">сейчас</span>
           </div>
 
           <div class="notify-card reveal delay-2">
             <div class="notify-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></div>
-            <div><b>Напоминание о визите</b><p>«Завтра в 14:00 — приём у стоматолога. Если планы изменились, просто ответьте на сообщение».</p></div>
-            <span class="notify-time">за день</span>
+            <div><b id="notify2-title">Напоминание о визите</b><p id="notify2-text">Завтра в 14:00 — ваша запись. Если планы изменились, просто ответьте на сообщение.</p></div>
+            <span class="notify-time" id="notify2-time">за день</span>
           </div>
 
           <div class="notify-card featured reveal delay-3">
             <div class="notify-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.9-.9L3 20l1.1-4.8A8.3 8.3 0 0 1 3 11.5a8.4 8.4 0 0 1 9-8.4 8.4 8.4 0 0 1 9 8.4Z"/></svg></div>
             <div>
               <b>Для клиента это просто и приятно</b>
-              <p>Ответили мгновенно, записали в удобное время, напомнили о визите и дали возможность перенести запись в один клик. Именно так и хочется возвращаться.</p>
+              <p>Ответили мгновенно, записали в удобное время или приняли заказ, напомнили о визите и дали возможность всё изменить в один клик. Именно так и хочется возвращаться.</p>
               <span class="notify-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Удобно · Быстро · Без звонков</span>
             </div>
           </div>
@@ -811,14 +847,14 @@
     <section class="section wrap" id="process">
       <div class="section-head reveal">
         <p class="kicker">05 — Процесс</p>
-        <h2>От заявки до первых записей — 4 шага</h2>
+        <h2>От заявки до первых клиентов — 4 шага</h2>
         <p>Вам не нужно разбираться в технологиях — мы всё настроим и покажем, как это работает.</p>
       </div>
 
       <div class="process-grid">
         <article class="step reveal"><span class="step-num">1</span><h3>Заявка и знакомство</h3><p>Пишете нам в WhatsApp. За 15 минут обсуждаем ваш бизнес, услуги и задачи.</p></article>
         <article class="step reveal delay-1"><span class="step-num">2</span><h3>Настройка под вас</h3><p>Собираем помощника: услуги, цены, расписание и тексты общения. Согласуем все детали.</p></article>
-        <article class="step reveal delay-2"><span class="step-num">3</span><h3>Запуск</h3><p>Подключаем WhatsApp и начинаем принимать клиентов. Проверяем каждый сценарий записи.</p></article>
+        <article class="step reveal delay-2"><span class="step-num">3</span><h3>Запуск</h3><p>Подключаем WhatsApp и начинаем принимать клиентов. Проверяем каждый сценарий: запись, заказ, ответы на вопросы.</p></article>
         <article class="step reveal delay-3"><span class="step-num">4</span><h3>Рост и поддержка</h3><p>Смотрим результаты, улучшаем сценарии и добавляем новые возможности. Остаёмся на связи.</p></article>
       </div>
     </section>
@@ -827,8 +863,8 @@
     <section class="section wrap" id="about">
       <div class="why-banner reveal">
         <div class="why-text">
-          <blockquote>Хорошая автоматизация <span>незаметна</span>: клиент просто получает ответ и записывается. А вы — больше свободного времени и прибыли.</blockquote>
-          <p>KORVEX Automatic Systems внедряет помощников, которые делают общение с вашим бизнесом простым и приятным — с первого сообщения.</p>
+          <blockquote>Хорошая автоматизация <span>незаметна</span>: клиент просто получает ответ, записывается или оформляет заказ. А вы — больше свободного времени и прибыли.</blockquote>
+          <p>KORVEX Automatic Systems внедряет AI-администраторов для бизнеса любой сферы — так, чтобы общение с вами было простым и приятным с первого сообщения.</p>
         </div>
         <div class="why-tags">
           <span class="why-tag hi">AI-помощник 24/7</span>
@@ -857,6 +893,10 @@
           <p>Первый помощник на тарифе «Старт» — 5–7 дней. «Бизнес» с записью и напоминаниями — 10–14 дней. «Максимум» — от 3 недель в зависимости от объёма интеграций.</p>
         </details>
         <details class="reveal">
+          <summary>У меня другая сфера бизнеса — это мне подойдёт?</summary>
+          <p>Да. Мы настраиваем AI-администратора для любой сферы, где клиенты пишут в WhatsApp: салоны красоты и барбершопы, автосервисы, стоматологии и клиники, фитнес-студии, учебные центры, магазины и доставка, услуги и ремонт. Сценарий собираем под ваш бизнес: запись, заказ, консультация или приём заявок.</p>
+        </details>
+        <details class="reveal">
           <summary>Что такое пилот за 5 000 сом?</summary>
           <p>Это способ попробовать помощника на своём бизнесе с минимальным риском: 7 дней работы одного сценария на вашем WhatsApp с вашими услугами, ценами и графиком. Если решите продолжить — 5 000 сом полностью зачитываем в стоимость выбранного тарифа.</p>
         </details>
@@ -877,8 +917,8 @@
           <p>Клиенты получают ответ мгновенно, могут записаться в любое время без звонков и ожидания, а перед визитом получают напоминание. Это удобно — и именно поэтому к вам хочется возвращаться.</p>
         </details>
         <details class="reveal">
-          <summary>Как я узнаю о новых записях?</summary>
-          <p>Все записи аккуратно сохраняются в системе, а уведомления о новых заявках приходят вам в удобный мессенджер. Вы всегда видите, кто, когда и на какую услугу записан.</p>
+          <summary>Как я узнаю о новых записях и заказах?</summary>
+          <p>Все записи и заказы аккуратно сохраняются в системе, а уведомления о новых заявках приходят вам в удобный мессенджер. Вы всегда видите, кто, что и когда заказал.</p>
         </details>
         <details class="reveal">
           <summary>Можно ли подключить WhatsApp на обычный номер?</summary>
@@ -896,10 +936,10 @@
       <div class="contact-panel reveal">
         <div>
           <p class="kicker">07 — Контакты</p>
-          <h2>Хотите, чтобы клиенты записывались <span>сами?</span></h2>
-          <p class="lead">Напишите нам в WhatsApp — ответим на вопросы, подберём подходящий вариант и запустим помощника для вашего бизнеса.</p>
+          <h2>Хотите, чтобы <span>записи и заказы</span> шли сами?</h2>
+          <p class="lead">Напишите нам в WhatsApp — ответим на вопросы, подберём подходящий вариант и запустим AI-администратора для вашего бизнеса.</p>
           <div class="contact-actions">
-            <a class="btn btn-wa" href="https://wa.me/996555567845?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20%D1%81%D0%BC%D0%BE%D0%B3%D1%83%D1%82%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8B%D0%B2%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D1%81%D0%B0%D0%BC%D0%B8" target="_blank" rel="noopener">
+            <a class="btn btn-wa" href="https://wa.me/996555567845?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%20AI-%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%BE%D1%80%20%D0%BC%D0%BE%D0%B6%D0%B5%D1%82%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D1%82%D1%8C%20%D0%B2%20%D0%BC%D0%BE%D1%91%D0%BC%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B5" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Z"/></svg>
               Написать в WhatsApp
             </a>
@@ -935,7 +975,7 @@
 
   <div class="mobile-cta" aria-label="Быстрая связь">
     <a class="btn btn-ghost" href="#tariffs">Тарифы</a>
-    <a class="btn btn-wa" href="https://wa.me/996555567845?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20%D1%81%D0%BC%D0%BE%D0%B3%D1%83%D1%82%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8B%D0%B2%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D1%81%D0%B0%D0%BC%D0%B8" target="_blank" rel="noopener">
+    <a class="btn btn-wa" href="https://wa.me/996555567845?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%20AI-%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%BE%D1%80%20%D0%BC%D0%BE%D0%B6%D0%B5%D1%82%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D1%82%D1%8C%20%D0%B2%20%D0%BC%D0%BE%D1%91%D0%BC%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B5" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.17 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
       Написать в WhatsApp
     </a>
@@ -983,6 +1023,184 @@
         }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
         revealEls.forEach(function (el) { if (!el.classList.contains('is-visible')) io.observe(el); });
       }
+
+      /* niche demo switcher */
+      var NICHE_DEMOS = {
+        neutral: {
+          avatar: 'В', name: 'Ваш бизнес', sub: 'AI-администратор · онлайн 24/7',
+          chat: [
+            ['in', 'Здравствуйте! Хочу записаться на услугу 😊', '14:02'],
+            ['out', 'Здравствуйте! Конечно 😊 В понедельник есть свободное время в 12:00 и 14:00. Какое вам удобнее?', '14:02'],
+            ['in', 'На понедельник в 14:00', '14:03'],
+            ['out', 'Отлично! Вы записаны на понедельник, 14:00. Напомним за день до визита.', '14:03'],
+            ['in', 'А если планы изменятся?', '14:04'],
+            ['out', 'Просто напишите сюда «перенести» — и я подберу другое время. До встречи в понедельник!', '14:04']
+          ],
+          n1: ['Запись подтверждена', 'Понедельник, 14:00 · Услуга · Ваш бизнес'],
+          n2: ['Напоминание о визите', 'Завтра в 14:00 — ваша запись. Если планы изменились, просто ответьте на сообщение.'],
+          t2: 'за день'
+        },
+        beauty: {
+          avatar: 'А', name: 'Салон красоты «Аура»', sub: 'Салон красоты · онлайн 24/7',
+          chat: [
+            ['in', 'Здравствуйте! Хочу записаться на маникюр на этой неделе.', '14:02'],
+            ['out', 'Здравствуйте! Конечно 😊 В понедельник есть окна в 12:00 и 14:00. Какое вам удобнее?', '14:02'],
+            ['in', 'На понедельник в 14:00', '14:03'],
+            ['out', 'Отлично! Вы записаны на маникюр в понедельник, 14:00. Мастер — Алия. Напомним за день до визита.', '14:03'],
+            ['in', 'А если планы изменятся?', '14:04'],
+            ['out', 'Просто напишите сюда «перенести» — и я подберу другое время. До встречи в понедельник!', '14:04']
+          ],
+          n1: ['Запись подтверждена', 'Понедельник, 14:00 · Маникюр · Мастер Алия'],
+          n2: ['Напоминание о визите', 'Завтра в 14:00 — маникюр в салоне «Аура». Если планы изменились, просто ответьте на сообщение.'],
+          t2: 'за день'
+        },
+        barber: {
+          avatar: 'Б', name: 'Барбершоп «Брутал»', sub: 'Барбершоп · онлайн 24/7',
+          chat: [
+            ['in', 'Здравствуйте! Хочу записаться на стрижку и бороду.', '14:02'],
+            ['out', 'Здравствуйте! Конечно 😊 В понедельник есть окна в 12:00 и 14:00, барбер — Тимур. Какое время удобнее?', '14:02'],
+            ['in', 'Давайте в 14:00', '14:03'],
+            ['out', 'Готово! Вы записаны на стрижку и бороду в понедельник, 14:00 к Тимуру. Напомним за день до визита.', '14:03'],
+            ['in', 'А если опоздаю?', '14:04'],
+            ['out', 'Ничего страшного — напишите сюда, и я подскажу, есть ли свободное время позже. До встречи!', '14:04']
+          ],
+          n1: ['Запись подтверждена', 'Понедельник, 14:00 · Стрижка и борода · Барбер Тимур'],
+          n2: ['Напоминание о визите', 'Завтра в 14:00 — стрижка в барбершопе «Брутал». Если планы изменились, просто ответьте на сообщение.'],
+          t2: 'за день'
+        },
+        auto: {
+          avatar: 'Г', name: 'Автосервис «Гараж 55»', sub: 'Автосервис · онлайн 24/7',
+          chat: [
+            ['in', 'Здравствуйте! Хочу записаться на техобслуживание.', '14:02'],
+            ['out', 'Здравствуйте! Конечно 😊 В понедельник есть окна на 12:00 и 14:00. Какое удобнее?', '14:02'],
+            ['in', 'На 14:00', '14:03'],
+            ['out', 'Отлично! Вы записаны на ТО в понедельник, 14:00. Мастер — Руслан. Напомним за день до визита.', '14:03'],
+            ['in', 'А если планы изменятся?', '14:04'],
+            ['out', 'Просто напишите сюда «перенести» — и я подберу другое время. До встречи в понедельник!', '14:04']
+          ],
+          n1: ['Запись подтверждена', 'Понедельник, 14:00 · Техобслуживание · Мастер Руслан'],
+          n2: ['Напоминание о визите', 'Завтра в 14:00 — ТО в автосервисе «Гараж 55». Если планы изменились, просто ответьте на сообщение.'],
+          t2: 'за день'
+        },
+        dental: {
+          avatar: 'У', name: 'Улыбка Плюс', sub: 'Стоматология · онлайн 24/7',
+          chat: [
+            ['in', 'Здравствуйте! Хочу записаться к стоматологу на этой неделе.', '14:02'],
+            ['out', 'Здравствуйте! Конечно 😊 В понедельник есть свободное время в 12:00 и 14:00. Какое вам удобнее?', '14:02'],
+            ['in', 'На понедельник в 14:00', '14:03'],
+            ['out', 'Отлично! Вы записаны к стоматологу на понедельник, 14:00. Врач — Анна Сергеевна, кабинет №2. Напомним за день до приёма.', '14:03'],
+            ['in', 'А если планы изменятся?', '14:04'],
+            ['out', 'Просто напишите сюда «перенести» — и я подберу другое время. До встречи в понедельник!', '14:04']
+          ],
+          n1: ['Запись подтверждена', 'Понедельник, 14:00 · Стоматолог · Кабинет №2'],
+          n2: ['Напоминание о визите', 'Завтра в 14:00 — приём у стоматолога. Если планы изменились, просто ответьте на сообщение.'],
+          t2: 'накануне'
+        },
+        fitness: {
+          avatar: 'Ф', name: 'Фитнес-студия «Форма»', sub: 'Фитнес-студия · онлайн 24/7',
+          chat: [
+            ['in', 'Здравствуйте! Хочу записаться на пробную тренировку.', '14:02'],
+            ['out', 'Здравствуйте! Конечно 😊 В понедельник есть места на 12:00 и 14:00. Какое удобнее?', '14:02'],
+            ['in', 'На 14:00', '14:03'],
+            ['out', 'Отлично! Вы записаны на пробную тренировку в понедельник, 14:00. Тренер — Азамат. Напомним за день до занятия.', '14:03'],
+            ['in', 'А что взять с собой?', '14:04'],
+            ['out', 'Только удобную одежду и кроссовки — остальное дадим на месте. До встречи в понедельник!', '14:04']
+          ],
+          n1: ['Запись подтверждена', 'Понедельник, 14:00 · Пробная тренировка · Тренер Азамат'],
+          n2: ['Напоминание о визите', 'Завтра в 14:00 — тренировка в студии «Форма». Если планы изменились, просто ответьте на сообщение.'],
+          t2: 'за день'
+        },
+        courses: {
+          avatar: 'С', name: 'Учебный центр «Старт»', sub: 'Учебный центр · онлайн 24/7',
+          chat: [
+            ['in', 'Здравствуйте! Хочу записаться на пробный урок английского.', '14:02'],
+            ['out', 'Здравствуйте! Конечно 😊 В понедельник есть места на 12:00 и 14:00. Какое удобнее?', '14:02'],
+            ['in', 'На 14:00', '14:03'],
+            ['out', 'Отлично! Вы записаны на пробный урок в понедельник, 14:00. Преподаватель — Мария. Напомним за день до занятия.', '14:03'],
+            ['in', 'А сколько стоит обучение?', '14:04'],
+            ['out', 'Пробный урок бесплатный, а стоимость курса преподаватель подробно расскажет после занятия. До встречи в понедельник!', '14:04']
+          ],
+          n1: ['Запись подтверждена', 'Понедельник, 14:00 · Пробный урок · Преподаватель Мария'],
+          n2: ['Напоминание о визите', 'Завтра в 14:00 — пробный урок в центре «Старт». Если планы изменились, просто ответьте на сообщение.'],
+          t2: 'за день'
+        },
+        shop: {
+          avatar: 'С', name: 'Магазин «Сити»', sub: 'Магазин и доставка · онлайн 24/7',
+          chat: [
+            ['in', 'Здравствуйте! Хочу оформить доставку.', '14:02'],
+            ['out', 'Здравствуйте! Конечно 😊 Что именно хотите заказать? Подскажу наличие и стоимость.', '14:02'],
+            ['in', 'Есть в наличии? И сколько стоит доставка?', '14:03'],
+            ['out', 'Да, есть в наличии. Доставка по Бишкеку — 200 сом, при заказе от 2 000 сом бесплатно. Оформляем?', '14:03'],
+            ['in', 'Да, давайте на завтра', '14:04'],
+            ['out', 'Готово! Заказ принят на завтра. Позже пришлю уведомление о доставке.', '14:04']
+          ],
+          n1: ['Заказ принят', 'Завтра · Доставка по Бишкеку'],
+          n2: ['Уведомление о доставке', 'Завтра доставим ваш заказ. Если планы изменились, просто ответьте на сообщение.'],
+          t2: 'накануне'
+        },
+        services: {
+          avatar: 'П', name: 'Мастерская «Профи»', sub: 'Услуги и ремонт · онлайн 24/7',
+          chat: [
+            ['in', 'Здравствуйте! Хочу вызвать мастера.', '14:02'],
+            ['out', 'Здравствуйте! Конечно 😊 Опишите, что нужно сделать, и подберу удобное время.', '14:02'],
+            ['in', 'Повесить полку и собрать шкаф. Когда сможете?', '14:03'],
+            ['out', 'Отлично! В понедельник мастер сможет приехать в 12:00 или 14:00. Какое время удобнее?', '14:03'],
+            ['in', 'Давайте в 14:00', '14:04'],
+            ['out', 'Готово! Мастер приедет в понедельник в 14:00. Напомним за день до визита.', '14:04']
+          ],
+          n1: ['Заявка принята', 'Понедельник, 14:00 · Выезд мастера'],
+          n2: ['Напоминание о визите', 'Завтра в 14:00 — приедет мастер. Если планы изменились, просто ответьте на сообщение.'],
+          t2: 'за день'
+        }
+      };
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.niche-tab'));
+      var sectors = Array.prototype.slice.call(document.querySelectorAll('.sector[data-niche]'));
+      var elAvatar = document.getElementById('demo-avatar');
+      var elName = document.getElementById('demo-name');
+      var elSub = document.getElementById('demo-sub');
+      var elBody = document.getElementById('demo-body');
+      var elN1t = document.getElementById('notify1-title');
+      var elN1p = document.getElementById('notify1-text');
+      var elN2t = document.getElementById('notify2-title');
+      var elN2p = document.getElementById('notify2-text');
+      var elT2 = document.getElementById('notify2-time');
+      function activateNiche(key, scrollToDemo) {
+        var d = NICHE_DEMOS[key] || NICHE_DEMOS.neutral;
+        if (!elBody) return;
+        if (elAvatar) elAvatar.textContent = d.avatar;
+        if (elName) elName.textContent = d.name;
+        if (elSub) elSub.textContent = d.sub;
+        elBody.textContent = '';
+        d.chat.forEach(function (m) {
+          var b = document.createElement('div');
+          b.className = 'bubble ' + m[0];
+          b.appendChild(document.createTextNode(m[1]));
+          var tm = document.createElement('time');
+          tm.textContent = m[2];
+          b.appendChild(tm);
+          elBody.appendChild(b);
+        });
+        if (elN1t) elN1t.textContent = d.n1[0];
+        if (elN1p) elN1p.textContent = d.n1[1];
+        if (elN2t) elN2t.textContent = d.n2[0];
+        if (elN2p) elN2p.textContent = d.n2[1];
+        if (elT2) elT2.textContent = d.t2;
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('data-niche') === key;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        if (scrollToDemo) {
+          var how = document.getElementById('how');
+          if (how) how.scrollIntoView({ block: 'start' });
+        }
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () { activateNiche(t.getAttribute('data-niche'), false); });
+      });
+      sectors.forEach(function (s) {
+        s.addEventListener('click', function () { activateNiche(s.getAttribute('data-niche'), true); });
+      });
     })();
   </script>
 </body>
