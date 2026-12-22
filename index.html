@@ -123,6 +123,7 @@
       line-height: 1.6;
       font-size: 16px;
       overflow-x: hidden;
+    overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
     body::before {
@@ -604,6 +605,53 @@
     .niche-card span{color:var(--muted);font-size:14.5px;line-height:1.45}
     .niche-card em{font-style:normal;font-weight:700;color:var(--blue-deep);font-size:14.5px;margin-top:auto}
     @media(max-width:900px){.calc-card{grid-template-columns:1fr}.niche-grid{grid-template-columns:1fr}}
+  
+    /* --- cinematic scroll story --- */
+    .cinema { position: relative; height: 400vh; background: #0d1026; }
+    .cinema-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #fff; background: linear-gradient(160deg, #0f1230 0%, #1c2256 48%, #33286f 100%); }
+    .cinema-pin::before { content: ""; position: absolute; inset: 0; background: radial-gradient(620px circle at var(--gx, 20%) var(--gy, 30%), rgba(139, 92, 246, .42), transparent 62%), radial-gradient(720px circle at var(--hx, 80%) var(--hy, 70%), rgba(59, 91, 255, .34), transparent 62%), radial-gradient(520px circle at 50% 108%, rgba(184, 243, 216, .16), transparent 60%); }
+    .cinema-grid-bg { position: absolute; inset: 0; opacity: .16; background-image: linear-gradient(rgba(255, 255, 255, .26) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .26) 1px, transparent 1px); background-size: 72px 72px; -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 72%); mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 72%); }
+    .cinema-bar { position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: rgba(255, 255, 255, .1); z-index: 6; }
+    .cinema-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #3b5bff, #8b5cf6 55%, #b8f3d8); box-shadow: 0 0 18px rgba(139, 92, 246, .8); }
+    .cinema-top { position: absolute; top: 96px; left: 50%; transform: translateX(-50%); width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; align-items: center; z-index: 5; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .55); font-weight: 700; pointer-events: none; }
+    .cinema-top b { color: #fff; font-family: var(--font-head); letter-spacing: .06em; }
+    .cinema-top span:last-child { font-family: var(--font-head); color: #b8f3d8; letter-spacing: .1em; }
+    .cinema-scenes { position: absolute; inset: 0; }
+    .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; padding: 130px 24px 64px; opacity: 0; visibility: hidden; transform: translateY(44px) scale(.96); filter: blur(8px); transition: opacity .55s ease, transform .75s cubic-bezier(.2, .8, .2, 1), filter .55s ease, visibility .55s; pointer-events: none; }
+    .scene.active { opacity: 1; visibility: visible; transform: none; filter: none; pointer-events: auto; }
+    .scene.past { transform: translateY(-44px) scale(.96); }
+    .scene-kicker { font-family: var(--font-head); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; font-size: 12.5px; color: #b8c4ff; margin: 0; }
+    .scene h2 { font-size: clamp(2.1rem, 6vw, 4.4rem); line-height: 1.03; letter-spacing: -.03em; max-width: 15ch; margin: 0; }
+    .cinema .grad { background: linear-gradient(100deg, #8ea2ff 0%, #c4a8ff 52%, #b8f3d8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .scene-big { font-family: var(--font-head); font-weight: 600; font-size: clamp(4.4rem, 17vw, 12rem); line-height: .86; letter-spacing: -.05em; background: linear-gradient(120deg, #6d8bff 5%, #a78bfa 52%, #e879f9 96%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 24px 60px rgba(109, 139, 255, .35)); }
+    .scene-sub { font-size: clamp(15px, 1.6vw, 18.5px); color: rgba(255, 255, 255, .74); max-width: 48ch; line-height: 1.5; margin: 0; }
+    .scene-bubble { display: inline-flex; max-width: min(580px, calc(100vw - 44px)); text-align: left; background: rgba(255, 255, 255, .95); color: #11142d; border-radius: 22px 22px 22px 7px; padding: 15px 20px; font-size: clamp(14.5px, 1.5vw, 17px); line-height: 1.45; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
+    .scene-bubble.out { background: #d9fdd3; border-radius: 22px 22px 7px 22px; }
+    .scene-card { background: rgba(255, 255, 255, .97); color: #11142d; border-radius: 22px; padding: 16px 20px; box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .75); display: flex; gap: 14px; align-items: center; text-align: left; max-width: min(500px, calc(100vw - 40px)); width: 100%; }
+    .scene-card .ok { width: 46px; height: 46px; border-radius: 15px; background: #e3f9ec; color: #0d8a5f; display: grid; place-items: center; flex: none; }
+    .scene-card .ok svg { width: 24px; height: 24px; }
+    .scene-card b { display: block; font-family: var(--font-head); font-size: 17px; letter-spacing: -.2px; }
+    .scene-card small { display: block; color: #626884; font-size: 13.5px; margin-top: 3px; }
+    .scene-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+    .cinema .btn-ghost { background: rgba(255, 255, 255, .1); color: #fff; border-color: rgba(255, 255, 255, .26); }
+    .cinema-dots { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 5; }
+    .cinema-dots button { width: 9px; height: 9px; padding: 0; border-radius: 99px; border: 0; background: rgba(255, 255, 255, .28); cursor: pointer; transition: height .3s ease, background .3s ease; }
+    .cinema-dots button.on { background: #fff; height: 28px; }
+    .cinema-hint { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255, 255, 255, .5); z-index: 5; animation: cinemaCue 2s ease-in-out infinite; white-space: nowrap; }
+    @keyframes cinemaCue { 0%, 100% { transform: translate(-50%, 0); opacity: .55; } 50% { transform: translate(-50%, 6px); opacity: 1; } }
+    @media (max-width: 760px) {
+      .cinema-top { top: 88px; font-size: 11px; }
+      .scene { padding: 120px 18px 58px; gap: 13px; }
+      .cinema-dots { right: 12px; }
+      .cinema-hint { font-size: 10px; letter-spacing: .12em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cinema { height: auto; }
+      .cinema-pin { position: relative; height: auto; padding: 40px 0 20px; }
+      .cinema-scenes { position: relative; inset: auto; display: flex; flex-direction: column; }
+      .scene { position: relative; inset: auto; opacity: 1; visibility: visible; transform: none; filter: none; padding: 34px 20px; }
+      .cinema-dots, .cinema-hint, .cinema-bar { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -619,7 +667,7 @@
 
         <nav class="nav" id="nav" aria-label="Основная навигация">
           <a href="#benefits">Почему удобно</a>
-          <a href="#how">Как работает</a>
+          <a href="#story">Как работает</a>
           <a href="#calculator">Калькулятор</a>
           <a href="#tariffs">Тарифы</a>
           <a href="#faq">Вопросы</a>
@@ -704,6 +752,53 @@
         <button class="sector" type="button" data-niche="shop"><i aria-hidden="true"></i> Магазины и доставка</button>
         <button class="sector" type="button" data-niche="services"><i aria-hidden="true"></i> Услуги и ремонт</button>
         <button class="sector" type="button" data-niche="neutral"><i aria-hidden="true"></i> Ваш бизнес</button>
+      </div>
+    </section>
+
+    <!-- CINEMA STORY -->
+    <section class="cinema" id="story" aria-label="Как AI-администратор спасает заявку ночью">
+      <div class="cinema-pin" id="cinemaPin">
+        <div class="cinema-grid-bg" aria-hidden="true"></div>
+        <div class="cinema-bar" aria-hidden="true"><i id="cinemaBar"></i></div>
+        <div class="cinema-top"><span><b>KORVEX</b> · ночная смена</span><span id="cinemaNum">01 / 04</span></div>
+        <div class="cinema-scenes">
+          <article class="scene active" data-scene="0">
+            <p class="scene-kicker">Пятница · 23:07</p>
+            <div class="scene-big" aria-hidden="true">23:07</div>
+            <div class="scene-bubble">«Здравствуйте! Хочу записаться на завтра 😊»</div>
+            <p class="scene-sub">Клиент написал в WhatsApp. Вы уже отдыхаете — и обычно сообщение ждало бы до утра.</p>
+          </article>
+          <article class="scene" data-scene="1">
+            <p class="scene-kicker">Прошло 3 секунды</p>
+            <h2>AI-администратор <span class="grad">уже отвечает</span></h2>
+            <div class="scene-bubble out">Здравствуйте! Конечно ✨ Есть окна завтра в 12:00 и 14:00. Какое удобнее?</div>
+            <p class="scene-sub">Ночью, в выходной и в праздник — клиент не ждёт до утра и не уходит к конкуренту.</p>
+          </article>
+          <article class="scene" data-scene="2">
+            <p class="scene-kicker">Ещё пара сообщений</p>
+            <h2>Клиент <span class="grad">записан</span></h2>
+            <div class="scene-card"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><div><b>Запись подтверждена</b><small>Завтра, 14:00 · Услуга · Ваш бизнес</small></div></div>
+            <div class="scene-bubble out">Напомню о визите за день до приёма 🌿</div>
+            <p class="scene-sub">Запись, заказ или заявка — в одном месте, без блокнота и потерянных переписок.</p>
+          </article>
+          <article class="scene" data-scene="3">
+            <p class="scene-kicker">Утро</p>
+            <h2>Вы просыпаетесь — <span class="grad">клиент уже записан</span></h2>
+            <div class="scene-card"><span class="ok" style="background:#e8ecff;color:#2a43db"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></span><div><b>Новая запись в Telegram</b><small>Завтра, 14:00 · клиент из WhatsApp · напоминание отправлено</small></div></div>
+            <div class="scene-actions">
+              <a class="btn btn-wa" href="https://wa.me/996555567845?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%20AI-%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%BE%D1%80%20%D0%BC%D0%BE%D0%B6%D0%B5%D1%82%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D1%82%D1%8C%20%D0%B2%20%D0%BC%D0%BE%D1%91%D0%BC%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B5" target="_blank" rel="noopener">Хочу так же — написать в WhatsApp</a>
+              <a class="btn btn-ghost" href="#how">Как проходит запуск ↓</a>
+            </div>
+            <p class="scene-sub">AI-администратор в WhatsApp для бизнеса любой сферы: отвечает 24/7, записывает клиентов, напоминает о визите и присылает вам уведомления.</p>
+          </article>
+        </div>
+        <nav class="cinema-dots" aria-label="Сцены истории">
+          <button type="button" class="on" aria-label="Сцена 1"></button>
+          <button type="button" aria-label="Сцена 2"></button>
+          <button type="button" aria-label="Сцена 3"></button>
+          <button type="button" aria-label="Сцена 4"></button>
+        </nav>
+        <div class="cinema-hint" aria-hidden="true">Листайте — история меняется</div>
       </div>
     </section>
 
@@ -1351,6 +1446,56 @@
       }
       sliders.forEach(function (x) { var e = document.getElementById(x[0]); if (e) e.addEventListener('input', upd); });
       upd();
+    })();
+  </script>
+  <script>
+    (function () {
+      var sec = document.getElementById('story');
+      if (!sec) return;
+      var pin = document.getElementById('cinemaPin');
+      var scenes = Array.prototype.slice.call(sec.querySelectorAll('.scene'));
+      var dots = Array.prototype.slice.call(sec.querySelectorAll('.cinema-dots button'));
+      var bar = document.getElementById('cinemaBar');
+      var num = document.getElementById('cinemaNum');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !scenes.length) return;
+      var active = 0;
+      var ticking = false;
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function update() {
+        ticking = false;
+        var rect = sec.getBoundingClientRect();
+        var total = sec.offsetHeight - window.innerHeight;
+        var p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+        var idx = Math.min(scenes.length - 1, Math.floor(p * scenes.length));
+        if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
+        if (idx !== active) {
+          active = idx;
+          scenes.forEach(function (s, i) {
+            s.classList.toggle('active', i === idx);
+            s.classList.toggle('past', i < idx);
+          });
+          dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+          if (num) num.textContent = pad(idx + 1) + ' / ' + pad(scenes.length);
+        }
+        if (pin) {
+          pin.style.setProperty('--gx', (18 + p * 30).toFixed(1) + '%');
+          pin.style.setProperty('--gy', (70 - p * 36).toFixed(1) + '%');
+          pin.style.setProperty('--hx', (82 - p * 28).toFixed(1) + '%');
+          pin.style.setProperty('--hy', (24 + p * 46).toFixed(1) + '%');
+        }
+      }
+      function onScroll() { update(); }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      dots.forEach(function (d, i) {
+        d.addEventListener('click', function () {
+          var total = sec.offsetHeight - window.innerHeight;
+          var top = sec.offsetTop + total * (i + 0.5) / scenes.length;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        });
+      });
+      update();
     })();
   </script>
 </body>
